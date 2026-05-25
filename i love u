@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dear Sun</title>
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background-color: #fcefe9; /* Màu nền kem nhẹ nhàng giống trong ảnh */
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow: hidden;
+        }
+
+        /* Khung chứa hình trái tim lớn */
+        #heart-container {
+            position: relative;
+            width: 600px;
+            height: 450px;
+            margin-bottom: 20px;
+        }
+
+        /* Phong cách cho từng icon trái tim nhỏ */
+        .mini-heart {
+            position: absolute;
+            font-size: 24px;
+            color: #e63946; /* Màu đỏ rực */
+            transform: scale(0);
+            animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        }
+
+        /* Hiệu ứng xuất hiện nở ra từ từ */
+        @keyframes popIn {
+            to {
+                transform: scale(1);
+            }
+        }
+
+        /* Chữ I LOVE YOU bên dưới */
+        #love-text {
+            font-size: 42px;
+            font-weight: bold;
+            color: #e63946;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 1s ease;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Hiệu ứng chữ hiện lên và nhịp đập nhẹ */
+        .show-text {
+            opacity: 1 !important;
+            transform: translateY(0) !important;
+            animation: heartbeat 1.5s infinite alternate;
+        }
+
+        @keyframes heartbeat {
+            to {
+                transform: scale(1.08);
+            }
+        }
+
+        /* Hình vẽ sticker cute góc trái giống trong ảnh */
+        .sticker {
+            position: absolute;
+            left: 5%;
+            bottom: 5%;
+            width: 180px;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="heart-container"></div>
+    <div id="love-text">I LOVE YOU</div>
+
+    <svg class="sticker" viewBox="0 0 200 200">
+        <path d="M40,110 C30,60 110,50 110,90 C110,60 180,70 160,120 C140,160 60,150 40,110 Z" fill="white" stroke="black" stroke-width="4"/>
+        <path d="M70,95 Q75,90 80,95" fill="none" stroke="black" stroke-width="4" stroke-linecap="round"/>
+        <path d="M115,100 Q120,95 125,100" fill="none" stroke="black" stroke-width="4" stroke-linecap="round"/>
+        <ellipse cx="63" cy="105" rx="8" ry="5" fill="#ffb3c1"/>
+        <ellipse cx="132" cy="110" rx="8" ry="5" fill="#ffb3c1"/>
+        <path d="M92,108 Q97,113 102,108" fill="none" stroke="black" stroke-width="3"/>
+        <path d="M75,137 L65,180 L125,180 L120,138" fill="white" stroke="black" stroke-width="4"/>
+        <path d="M120,138 Q145,125 160,125" fill="none" stroke="black" stroke-width="4" stroke-linecap="round"/>
+        <path d="M150,120 Q155,115 150,112" fill="none" stroke="black" stroke-width="3"/>
+        <path d="M165,105 Q165,95 175,95 T185,105 Q185,115 175,122 L175,122 Q165,115 165,105 Z" fill="#ff758f"/>
+        <text x="155" y="150" font-family="Arial" font-size="18" font-weight="bold" fill="black" transform="rotate(10)">biu~</text>
+    </svg>
+
+    <script>
+        const container = document.getElementById('heart-container');
+        const loveText = document.getElementById('love-text');
+        
+        // Tọa độ toán học xếp các icon thành hình trái tim hoàn chỉnh
+        const heartPoints = [
+            {x: 300, y: 380}, {x: 280, y: 350}, {x: 320, y: 350},
+            {x: 260, y: 320}, {x: 300, y: 320}, {x: 340, y: 320},
+            {x: 240, y: 290}, {x: 280, y: 290}, {x: 320, y: 290}, {x: 360, y: 290},
+            {x: 220, y: 260}, {x: 260, y: 260}, {x: 300, y: 260}, {x: 340, y: 260}, {x: 380, y: 260},
+            {x: 200, y: 230}, {x: 240, y: 230}, {x: 280, y: 230}, {x: 320, y: 230}, {x: 360, y: 230}, {x: 400, y: 230},
+            {x: 180, y: 200}, {x: 220, y: 200}, {x: 260, y: 200}, {x: 300, y: 200}, {x: 340, y: 200}, {x: 380, y: 200}, {x: 420, y: 200},
+            {x: 160, y: 170}, {x: 200, y: 170}, {x: 240, y: 170}, {x: 280, y: 170}, {x: 320, y: 170}, {x: 360, y: 170}, {x: 400, y: 170}, {x: 440, y: 170},
+            {x: 180, y: 140}, {x: 220, y: 140}, {x: 260, y: 140}, {x: 300, y: 140}, {x: 340, y: 140}, {x: 380, y: 140}, {x: 420, y: 140},
+            {x: 200, y: 110}, {x: 240, y: 110}, {x: 280, y: 110}, {x: 340, y: 110}, {x: 380, y: 110}, {x: 420, y: 110},
+            {x: 220, y: 80}, {x: 260, y: 80}, {x: 380, y: 80}, {x: 420, y: 80}
+        ];
+
+        // Sắp xếp thứ tự xuất hiện: Bắn từ dưới mũi nhọn lên trên viền cánh trái tim
+        heartPoints.sort((a, b) => b.y - a.y);
+
+        // Hàm bắn từng tim nhỏ xuất hiện cách nhau một khoảng thời gian
+        function drawHeart() {
+            heartPoints.forEach((point, index) => {
+                setTimeout(() => {
+                    const heart = document.createElement('div');
+                    heart.className = 'mini-heart';
+                    heart.innerHTML = '❤️';
+                    // Căn chỉnh tâm icon trùng với tọa độ
+                    heart.style.left = (point.x - 12) + 'px';
+                    heart.style.top = (point.y - 12) + 'px';
+                    
+                    container.appendChild(heart);
+
+                    // Khi hạt cuối cùng xuất hiện xong thì hiện chữ I LOVE YOU màu đỏ
+                    if (index === heartPoints.length - 1) {
+                        setTimeout(() => {
+                            loveText.classList.add('show-text');
+                        }, 400);
+                    }
+                }, index * 45); // Tốc độ bắn tim (45ms mỗi cái)
+            });
+        }
+
+        // Kích hoạt chạy hiệu ứng ngay khi mở trang
+        window.onload = drawHeart;
+    </script>
+</body>
+</html>
